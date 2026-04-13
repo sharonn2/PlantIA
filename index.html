@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌿 PlantIA - Identificador de Plantas</title>
+  <meta name="description" content="Identifica cualquier planta o cultivo con IA real. Sube una foto y obtén cuidados personalizados.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-wrap">
+        <span class="logo-leaf">🌿</span>
+        <h1>PlantIA</h1>
+      </div>
+      <p class="tagline">Identifica cualquier planta o cultivo con inteligencia artificial</p>
+      <div class="header-badges">
+        <span class="badge">✦ Gratuito</span>
+        <span class="badge">✦ Sin registro</span>
+        <span class="badge">✦ +300.000 especies</span>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- Upload Section -->
+      <section class="card upload-card">
+        <div class="card-label">
+          <span class="step-dot">1</span>
+          <span>Foto de tu planta</span>
+        </div>
+
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" class="file-input">
+          <div class="drop-content" id="dropContent">
+            <div class="drop-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="23" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <path d="M24 15v14M17 22l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15 33h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="drop-title">Arrastra o haz clic para subir</p>
+            <p class="drop-hint">JPG, PNG, WEBP · máx. 5 MB</p>
+          </div>
+          <div class="preview-wrap" id="previewWrap" style="display:none">
+            <img id="previewImg" class="preview-img" alt="Vista previa">
+            <button class="remove-btn" id="removeBtn" type="button">✕ Quitar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Name Section -->
+      <section class="card search-card">
+        <div class="card-label">
+          <span class="step-dot">2</span>
+          <span>¿Sabes el nombre? <em>(opcional)</em></span>
+        </div>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="plantSearch" placeholder="Ej: tomate, cactus, monstera, maíz…" autocomplete="off">
+        </div>
+        <div class="quick-tags">
+          <button class="tag" onclick="setPlant('Cactus')">🌵 Cactus</button>
+          <button class="tag" onclick="setPlant('Monstera')">🍃 Monstera</button>
+          <button class="tag" onclick="setPlant('Aloe vera')">🌱 Aloe vera</button>
+          <button class="tag" onclick="setPlant('Tomate')">🍅 Tomate</button>
+          <button class="tag" onclick="setPlant('Orquídea')">🌸 Orquídea</button>
+          <button class="tag" onclick="setPlant('Helecho')">🌿 Helecho</button>
+        </div>
+      </section>
+
+      <!-- Analyze Button -->
+      <button class="analyze-btn" id="analyzeBtn" onclick="analizarPlanta()">
+        <span class="btn-inner">
+          <span class="btn-text">Analizar mi planta</span>
+          <span class="btn-chip">IA Real ✦</span>
+        </span>
+      </button>
+
+      <!-- Loading -->
+      <div class="loading-wrap" id="loadingWrap" style="display:none">
+        <div class="leaf-spinner">
+          <span>🌿</span>
+        </div>
+        <p class="loading-text">Identificando con IA… puede tardar unos segundos</p>
+        <div class="loading-bar"><div class="loading-fill" id="loadingFill"></div></div>
+      </div>
+
+      <!-- Results -->
+      <div id="result" class="result-area">
+        <div class="empty-state">
+          <div class="empty-art">
+            <span>🌱</span>
+          </div>
+          <p class="empty-title">Sube una foto para comenzar</p>
+          <p class="empty-sub">La IA analizará la imagen y entregará<br>cuidados personalizados para tu planta</p>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      <p>🌿 PlantIA · Tecnología de IA para el cuidado de plantas</p>
+      <p class="footer-note">Las fotos se procesan de forma segura · Sin almacenamiento de datos</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html> 
